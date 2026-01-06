@@ -70,13 +70,13 @@ const AuthModal = ({ isOpen, onClose, isRegister, setIsRegister, setIsAuthentica
                 </button>
 
                 <h2 style={{ textAlign: 'center', marginBottom: '1.5rem', color: 'var(--primary-blue)' }}>
-                    {isLogin ? 'Welcome Back' : 'Create Account'}
+                    {!isRegister ? 'Welcome Back' : 'Create Account'}
                 </h2>
 
                 {error && <p style={{ color: 'red', textAlign: 'center', marginBottom: '1rem' }}>{error}</p>}
 
                 <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                    {!isLogin && (
+                    {!!isRegister && (
                         <input
                             type="text"
                             name="name"
@@ -84,7 +84,7 @@ const AuthModal = ({ isOpen, onClose, isRegister, setIsRegister, setIsAuthentica
                             value={formData.name}
                             onChange={handleChange}
                             style={{ padding: '0.8rem', borderRadius: '6px', border: '1px solid #E5E7EB' }}
-                            required={!isLogin}
+                            required={!!isRegister}
                         />
                     )}
                     <input
@@ -107,17 +107,17 @@ const AuthModal = ({ isOpen, onClose, isRegister, setIsRegister, setIsAuthentica
                     />
 
                     <button type="submit" className="btn-primary" style={{ padding: '0.8rem', fontSize: '1rem', marginTop: '0.5rem' }}>
-                        {isLogin ? 'Login' : 'Register'}
+                        {!isRegister ? 'Login' : 'Register'}
                     </button>
                 </form>
 
                 <p style={{ textAlign: 'center', marginTop: '1rem', fontSize: '0.9rem', color: 'var(--text-gray)' }}>
-                    {isLogin ? "Don't have an account? " : "Already have an account? "}
+                    {!isRegister ? "Don't have an account? " : "Already have an account? "}
                     <span
                         style={{ color: 'var(--primary-blue)', cursor: 'pointer', fontWeight: '600' }}
                         onClick={onClose}
                     >
-                        {isLogin ? 'Register' : 'Login'}
+                        {!isRegister ? 'Register' : 'Login'}
                     </span>
                 </p>
             </div>

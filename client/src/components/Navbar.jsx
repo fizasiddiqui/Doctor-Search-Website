@@ -93,9 +93,11 @@ const Navbar = () => {
             </nav>
             <AuthModal
                 isOpen={isModalOpen}
+                isRegister={modalType === 'register'}
+                setIsRegister={(isReg) => setModalType(isReg ? 'register' : 'login')}
+                setUser={handleLoginSuccess}
+                setIsAuthenticated={() => { }} // No independent auth state in Navbar
                 onClose={() => setIsModalOpen(false)}
-                type={modalType}
-                onLoginSuccess={handleLoginSuccess}
             />
         </>
     );
